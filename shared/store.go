@@ -10,6 +10,11 @@ type TicketNumber struct {
 	QueueNumber int16 `json:"QueueNumber"`
 }
 
+// type MessagesRoles struct {
+// 	MessageID string            `json:"message_id"`
+// 	Reactions map[string]string `json:"reactions"`
+// }
+
 func GetTicketNumber() (*int16, error) {
 	file, err := os.ReadFile("./store/ticketNumber.json")
 	if err != nil {

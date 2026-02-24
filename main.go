@@ -9,7 +9,7 @@ import (
 	"github.com/bwmarrin/discordgo"
 	"github.com/joho/godotenv"
 
-	"sonyaJavascript.com/mlem/commands"
+	"sonyaJavascript.com/mlem/features"
 	"sonyaJavascript.com/mlem/handlers"
 )
 
@@ -28,7 +28,7 @@ func initSession() (*discordgo.Session, error) {
 		return nil, fmt.Errorf("can't open a discord session: %w", err)
 	}
 
-	commands.RegisterCommands(ds)
+	features.RegisterCommands(ds)
 
 	handlers.HandleIntents(ds)
 	handlers.HandleHandlers(ds)

@@ -1,11 +1,10 @@
 package handlers
 
 import (
-	"fmt"
-
 	"github.com/bwmarrin/discordgo"
 
-	"sonyaJavascript.com/mlem/commands"
+	"sonyaJavascript.com/mlem/features/tickets"
+	"sonyaJavascript.com/mlem/features/tickets/actions"
 	"sonyaJavascript.com/mlem/types"
 )
 
@@ -18,14 +17,19 @@ func InteractionCreateHandle(ds *discordgo.Session, interaction *discordgo.Inter
 	case discordgo.InteractionApplicationCommand:
 		switch interaction.ApplicationCommandData().Name {
 		case types.CreateInviteMessage:
-			fmt.Println("mlem")
-			commands.CreateInviteMessage(ds, interaction)
+			tickets.CreateInviteMessage(ds, interaction)
+		case types.TicketActionsName:
+			actions.CreateTicketActionsMessage(ds, interaction)
 		}
 
 	case discordgo.InteractionMessageComponent:
 		switch interaction.MessageComponentData().CustomID {
 		case types.CreateInviteMessageButtonID:
-			commands.CreateTicketChannel(ds, interaction)
+			tickets.CreateTicketChannel(ds, interaction)
+		case types.TicketApproveButtonID:
+			actions.ApproveTicket(ds, interaction)
+		case types.TicketRejectButtonID:
+			actions.RejectTicket(ds, interaction)
 		}
 	}
 }

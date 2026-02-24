@@ -9,6 +9,7 @@ import (
 	"github.com/bwmarrin/discordgo"
 	"github.com/joho/godotenv"
 
+	"sonyaJavascript.com/mlem/features"
 	"sonyaJavascript.com/mlem/handlers"
 )
 
@@ -27,8 +28,9 @@ func initSession() (*discordgo.Session, error) {
 		return nil, fmt.Errorf("can't open a discord session: %w", err)
 	}
 
+	features.RegisterCommands(ds)
+
 	handlers.HandleIntents(ds)
-	handlers.HandleCommands(ds)
 	handlers.HandleHandlers(ds)
 
 	fmt.Println("Bot is now running. Press CTRL-C to exit.")
